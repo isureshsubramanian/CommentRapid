@@ -8,7 +8,7 @@
 
 Visual Studio 2022 17.14 and Visual Studio 2026 · Windows x64 and Arm64
 
-[Releases](https://github.com/isureshsubramanian/CommentRapid/releases) · [Getting started](#getting-started) · [Configuration](#configuration) · [Build and test](#build-and-test) · [Report an issue](https://github.com/isureshsubramanian/CommentRapid/issues)
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=SureshSubramanian.CommentRapid) · [Releases](https://github.com/isureshsubramanian/CommentRapid/releases) · [Getting started](#getting-started) · [Configuration](#configuration) · [Build and test](#build-and-test) · [Report an issue](https://github.com/isureshsubramanian/CommentRapid/issues)
 
 </div>
 
@@ -27,7 +27,7 @@ Each comment style can have its own action. The defaults collapse standalone `//
 
 ## Getting started
 
-1. Download a VSIX from [GitHub Releases](https://github.com/isureshsubramanian/CommentRapid/releases) or [build it locally](#build-and-test). Close Visual Studio, open the VSIX, and select the instance to install it into.
+1. Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SureshSubramanian.CommentRapid). To install manually instead, download a VSIX from [GitHub Releases](https://github.com/isureshsubramanian/CommentRapid/releases) or [build it locally](#build-and-test). Close Visual Studio, open the VSIX, and select the instance to install it into.
 2. Open a C# file and click the comment icon in the editor margin to view a matching comment.
 3. To save notes, open **Tools → Options → CommentRapid → Configuration** and set a comment style to **Copy to notes** or **Move to notes**.
 4. Choose **Tools → CommentRapid → Scan Solution for Comments**, select a scope, and run the scan. Double-click a result to open its source line. Choose **Copy notes** or **Move to notes** when the preview contains matches for that action.
