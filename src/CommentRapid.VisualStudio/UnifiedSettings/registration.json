@@ -1,0 +1,80 @@
+{
+  "$schema": "https://aka.ms/unified-settings-experience/registration/schema",
+  "categories": {
+    "commentRapid": {
+      "title": "CommentRapid"
+    },
+    "commentRapid.configuration": {
+      "title": "Configuration",
+      "description": "Defaults for C# comments. Solution and project commentnotes.config.json files can override these settings. Run Scan Solution for Comments to preview and apply copies or moves.",
+      "order": 0
+    }
+  },
+  "properties": {
+    "commentRapid.configuration.minimumLength": {
+      "type": "integer",
+      "title": "Minimum comment length",
+      "description": "Minimum number of characters in the comment text.",
+      "default": 20,
+      "minimum": 0,
+      "maximum": 100000,
+      "order": 0
+    },
+    "commentRapid.configuration.placement": {
+      "type": "string",
+      "title": "Comment placement",
+      "default": "aboveDeclaration",
+      "enum": [ "aboveDeclaration", "anywhere" ],
+      "enumItemLabels": [ "Above a declaration", "Anywhere" ],
+      "order": 1
+    },
+    "commentRapid.configuration.excludeCommentedOutCode": {
+      "type": "boolean",
+      "title": "Exclude commented-out code",
+      "default": true,
+      "order": 2
+    },
+    "commentRapid.configuration.includeLine": {
+      "type": "boolean",
+      "title": "Include line comments (//)",
+      "default": true,
+      "order": 3
+    },
+    "commentRapid.configuration.lineAction": {
+      "type": "string",
+      "title": "Line comment action",
+      "default": "collapse",
+      "enum": [ "collapse", "copy", "move" ],
+      "enumItemLabels": [ "Collapse in the editor", "Copy to notes", "Move to notes" ],
+      "order": 4
+    },
+    "commentRapid.configuration.includeBlock": {
+      "type": "boolean",
+      "title": "Include block comments (/* */)",
+      "default": true,
+      "order": 5
+    },
+    "commentRapid.configuration.blockAction": {
+      "type": "string",
+      "title": "Block comment action",
+      "default": "collapse",
+      "enum": [ "collapse", "copy", "move" ],
+      "enumItemLabels": [ "Collapse in the editor", "Copy to notes", "Move to notes" ],
+      "order": 6
+    },
+    "commentRapid.configuration.includeXmlDoc": {
+      "type": "boolean",
+      "title": "Include XML documentation comments (///)",
+      "default": true,
+      "order": 7
+    },
+    "commentRapid.configuration.xmlDocAction": {
+      "type": "string",
+      "title": "XML documentation comment action",
+      "default": "collapse",
+      "enum": [ "collapse", "copy", "move" ],
+      "enumItemLabels": [ "Collapse in the editor", "Copy to notes", "Move to notes" ],
+      "order": 8
+    }
+  }
+}

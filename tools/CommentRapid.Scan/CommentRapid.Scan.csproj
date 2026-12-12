@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/CommentRapid.VisualStudio/CommentScanner.cs" Link="CommentScanner.cs" />
+    <Compile Include="../../src/CommentRapid.VisualStudio/CommentConfiguration.cs" Link="CommentConfiguration.cs" />
+    <Compile Include="../../src/CommentRapid.VisualStudio/CommentNoteStore.cs" Link="CommentNoteStore.cs" />
+    <Compile Include="../../src/CommentRapid.VisualStudio/CommentNoteAnchors.cs" Link="CommentNoteAnchors.cs" />
+    <Compile Include="../../src/CommentRapid.VisualStudio/CommentSourceChanges.cs" Link="CommentSourceChanges.cs" />
+    <Compile Include="../../src/CommentRapid.VisualStudio/CommentGitGuard.cs" Link="CommentGitGuard.cs" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

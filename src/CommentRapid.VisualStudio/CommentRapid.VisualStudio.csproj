@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <UseCodebase>true</UseCodebase>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    <DeployExtension Condition="'$(Configuration)' == 'Debug' And '$(MSBuildRuntimeType)' == 'Full'">true</DeployExtension>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(DevEnvDir)devenv.exe</StartProgram>
+    <StartArguments>/RootSuffix Exp</StartArguments>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.9.820" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
+    <!-- The IDE supplies Roslyn Workspaces and its dependencies. Fetch the 17.14 reference assembly only. -->
+    <PackageDownload Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="[4.14.0]" />
+    <Reference Include="Microsoft.CodeAnalysis.Workspaces" HintPath="$(NuGetPackageRoot)microsoft.codeanalysis.workspaces.common/4.14.0/lib/netstandard2.0/Microsoft.CodeAnalysis.Workspaces.dll" Private="false" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <None Update="source.extension.vsixmanifest" SubType="Designer" />
+    <VSCTCompile Include="CommentRapidPackage.vsct" ResourceName="Menus.ctmenu" />
+    <EmbeddedResource Update="VSPackage.resx" MergeWithCTO="true" ManifestResourceName="VSPackage" />
+    <Content Include="UnifiedSettings/registration.json" CopyToOutputDirectory="PreserveNewest" IncludeInVSIX="true" />
+    <Content Include="Resources/CommentRapid-icon.png" IncludeInVSIX="true" />
+    <Content Include="Resources/CommentRapid-preview.png" IncludeInVSIX="true" />
+    <Content Include="../../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" IncludeInVSIX="true" />
+    <!-- The VSIX packs files under their own names, so LICENSE is copied to LICENSE.txt first. -->
+    <Content Include="$(BaseIntermediateOutputPath)LICENSE.txt" IncludeInVSIX="true" Link="LICENSE.txt" Visible="false" />
+  </ItemGroup>
+  <Target Name="CopyLicenseForVsix" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\..\LICENSE" DestinationFiles="$(BaseIntermediateOutputPath)LICENSE.txt" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

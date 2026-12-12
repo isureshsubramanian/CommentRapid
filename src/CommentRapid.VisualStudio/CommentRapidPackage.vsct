@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Commands package="guidCommentRapidPackage">
+    <Menus>
+      <Menu guid="guidCommentRapidCommands" id="CommentRapidSubmenu" priority="0x0100" type="Menu">
+        <Parent guid="guidCommentRapidCommands" id="CommentRapidTools" />
+        <Strings>
+          <ButtonText>CommentRapid</ButtonText>
+          <CommandName>CommentRapid</CommandName>
+        </Strings>
+      </Menu>
+    </Menus>
+    <Groups>
+      <Group guid="guidCommentRapidCommands" id="CommentRapidTools" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="guidCommentRapidCommands" id="CommentRapidSubmenuGroup" priority="0x0100">
+        <Parent guid="guidCommentRapidCommands" id="CommentRapidSubmenu" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidCommentRapidCommands" id="ScanComments" priority="0x0100" type="Button">
+        <Parent guid="guidCommentRapidCommands" id="CommentRapidSubmenuGroup" />
+        <Strings>
+          <ButtonText>CommentRapid: Scan Solution for Comments...</ButtonText>
+          <MenuText>Scan Solution for Comments...</MenuText>
+          <CanonicalName>.CommentRapid.ScanComments</CanonicalName>
+          <LocCanonicalName>.CommentRapid.ScanComments</LocCanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidCommentRapidCommands" id="RestoreComments" priority="0x0101" type="Button">
+        <Parent guid="guidCommentRapidCommands" id="CommentRapidSubmenuGroup" />
+        <Strings>
+          <ButtonText>CommentRapid: Restore Notes to Source...</ButtonText>
+          <MenuText>Restore Notes to Source...</MenuText>
+          <CanonicalName>.CommentRapid.RestoreNotes</CanonicalName>
+          <LocCanonicalName>.CommentRapid.RestoreNotes</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <Symbols>
+    <GuidSymbol name="guidCommentRapidPackage" value="{a64fd640-d692-4cb1-be78-cfcd78111714}" />
+    <GuidSymbol name="guidCommentRapidCommands" value="{5325fd98-c2c7-4f07-a71d-ad46333ccad4}">
+      <IDSymbol name="CommentRapidTools" value="0x1020" />
+      <IDSymbol name="CommentRapidSubmenu" value="0x1030" />
+      <IDSymbol name="CommentRapidSubmenuGroup" value="0x1031" />
+      <IDSymbol name="ScanComments" value="0x0100" />
+      <IDSymbol name="RestoreComments" value="0x0101" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

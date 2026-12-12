@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="CommentRapid.b6d7147a-687f-46b7-b9ae-d7d05c3f0541" Version="0.4.1" Language="en-US" Publisher="Suresh Subramanian" />
+    <DisplayName>CommentRapid</DisplayName>
+    <Description xml:space="preserve">Collapse, copy, move, and restore C# comments using Markdown notes linked to your code.</Description>
+    <MoreInfo>https://github.com/isureshsubramanian/CommentRapid</MoreInfo>
+    <License>LICENSE.txt</License>
+    <GettingStartedGuide>https://github.com/isureshsubramanian/CommentRapid#getting-started</GettingStartedGuide>
+    <ReleaseNotes>https://github.com/isureshsubramanian/CommentRapid/releases</ReleaseNotes>
+    <Icon>Resources\CommentRapid-icon.png</Icon>
+    <PreviewImage>Resources\CommentRapid-preview.png</PreviewImage>
+    <Tags>comments, c#, collapse, outlining, markdown, notes, xml documentation, editor</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14,)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.14,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%|" />
+  </Assets>
+</PackageManifest>

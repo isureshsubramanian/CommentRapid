@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+    tags:
+      - 'v*'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run scanner checks
+        run: dotnet run --project tools/CommentRapid.Scan -c Release
+
+  vsix:
+    runs-on: windows-2025
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+      - name: Build VSIX
+        run: msbuild src/CommentRapid.VisualStudio/CommentRapid.VisualStudio.csproj /restore /p:Configuration=Release /p:DeployExtension=false
+      - name: Prepare VSIX
+        id: package
+        shell: pwsh
+        run: |
+          [xml]$manifest = Get-Content -Raw src/CommentRapid.VisualStudio/source.extension.vsixmanifest
+          $version = $manifest.PackageManifest.Metadata.Identity.Version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -cne "v$version") {
+              throw "Tag $env:GITHUB_REF_NAME must match manifest version v$version."
+          }
+
+          $source = 'src/CommentRapid.VisualStudio/bin/Release/net472/CommentRapid.VisualStudio.vsix'
+          $package = Join-Path $env:RUNNER_TEMP "CommentRapid-$version.vsix"
+          Copy-Item -LiteralPath $source -Destination $package
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Upload VSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: CommentRapid-vsix
+          path: ${{ runner.temp }}/CommentRapid-${{ steps.package.outputs.version }}.vsix
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [checks, vsix]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download VSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: CommentRapid-vsix
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.vsix.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "CommentRapid-$VERSION.vsix" \
+            --verify-tag --title "CommentRapid $VERSION" --generate-notes --prerelease
