@@ -84,3 +84,8 @@ Use [the sample C# file](tools/CommentRapid.Scan/CommentRapid.Spike.cs) to try l
 GitHub Actions runs the scanner checks and builds a Windows VSIX. The package is available as the `CommentRapid-vsix` artifact on each successful build. Push a tag matching the VSIX manifest version, such as `v0.4.1`, to publish a GitHub prerelease with the versioned VSIX after both jobs pass.
 
 For dependency terms, see [Third-party notices](THIRD-PARTY-NOTICES.md). For another Visual Studio extension by the same author, see [DiffRapid](https://marketplace.visualstudio.com/items?itemName=SureshSubramanian.DiffRapid).
+
+## From the maker of Agni
+
+[Agni](https://github.com/isureshsubramanian/Agni) is a programming language for .NET that catches bugs your tests can
+miss. It is new, and feedback is welcome.
